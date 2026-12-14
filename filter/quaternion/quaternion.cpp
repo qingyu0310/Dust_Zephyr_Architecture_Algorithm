@@ -9,7 +9,7 @@
 #pragma message "Compiling Algorithm/Filter/QuaternionEkf"
 
 #include "quaternion.hpp"
-#include "imu_device_layer.hpp"
+#include "imu_types.hpp"
 #include <math.h>
 #include <algorithm>
 #include <Eigen/Dense>
