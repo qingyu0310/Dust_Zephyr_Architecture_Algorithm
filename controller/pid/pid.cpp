@@ -117,6 +117,7 @@ float Pid::CalcAngle()
  * @param angle 是否按角度处理微分和目标增量
  * @return 本次控制输出
  */
+__attribute__((section(".isr")))
 float Pid::CalcImpl(float error, bool angle)
 {
     if (!std::isfinite(error) || !std::isfinite(target_) || !std::isfinite(now_) || !std::isfinite(cfg_.dt) || cfg_.dt <= 0.0f || !std::isfinite(cfg_.kp) || !std::isfinite(cfg_.ki) || !std::isfinite(cfg_.kd) || !std::isfinite(cfg_.kf) || !std::isfinite(cfg_.iOutMax) || !std::isfinite(cfg_.outMax) || !std::isfinite(cfg_.deadZone) || !std::isfinite(cfg_.iSpeedThreshLo) || !std::isfinite(cfg_.iSpeedThreshHi) || !std::isfinite(cfg_.iSeparateThresh) || !std::isfinite(cfg_.dLpfCutoffHz) || !std::isfinite(integralError_)) {
